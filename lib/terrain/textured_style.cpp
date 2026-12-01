@@ -15,10 +15,10 @@ constexpr float kCellSize = 1.5f;
 
 // Slot i (textures_[i] / material map i) is sampled as "texture{i}" in the
 // shader. We use the first four material-map slots as generic texture channels.
-constexpr const char* kFlatAlbedoPath = PROJECT_ASSET_DIR "/sandygravel/sandy_gravel_02_diff_4k.png";
-constexpr const char* kSteepAlbedoPath = PROJECT_ASSET_DIR "/redlaterite/red_laterite_soil_stones_diff_4k.png";
-constexpr const char* kFlatNormalPath = PROJECT_ASSET_DIR "/sandygravel/sandy_gravel_02_nor_gl_4k.png";
-constexpr const char* kSteepNormalPath = PROJECT_ASSET_DIR "/redlaterite/red_laterite_soil_stones_nor_gl_4k.png";
+constexpr const char* kFlatAlbedoPath = PROJECT_ASSET_DIR "/sandygravel/sandy_gravel_02_diff_2k.png";
+constexpr const char* kSteepAlbedoPath = PROJECT_ASSET_DIR "/redlaterite/red_laterite_soil_stones_diff_2k.png";
+constexpr const char* kFlatNormalPath = PROJECT_ASSET_DIR "/sandygravel/sandy_gravel_02_nor_gl_2k.png";
+constexpr const char* kSteepNormalPath = PROJECT_ASSET_DIR "/redlaterite/red_laterite_soil_stones_nor_gl_2k.png";
 
 constexpr const char* kTexturedVertexShader = R"(
 #version 330
