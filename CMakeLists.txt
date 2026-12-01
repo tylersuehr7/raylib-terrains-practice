@@ -23,5 +23,16 @@ add_library(terrains_warnings INTERFACE)
 # ---------------------------------------------------------------------------
 include(cmake/raylib.cmake)
 
-add_executable(terrains src/main.cpp)
-target_link_libraries(terrains PRIVATE terrains_warnings terrains_raylib)
+# ---------------------------------------------------------------------------
+# First-party libraries.
+# ---------------------------------------------------------------------------
+set(LIBRARY_PATH ${CMAKE_SOURCE_DIR}/lib)
+
+add_library(terrains_core STATIC
+    ${LIBRARY_PATH}/core/fly_camera.cpp
+    ${LIBRARY_PATH}/core/application.cpp)
+target_link_libraries(terrains_core PRIVATE terrains_raylib terrains_warnings)
+target_include_directories(terrains_core PUBLIC ${LIBRARY_PATH})
+
+add_executable(terrains ${LIBRARY_PATH}/main.cpp)
+target_link_libraries(terrains PRIVATE terrains_warnings terrains_raylib terrains_core)
