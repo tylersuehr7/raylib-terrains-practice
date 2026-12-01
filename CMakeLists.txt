@@ -31,7 +31,9 @@ set(LIBRARY_PATH ${CMAKE_SOURCE_DIR}/lib)
 add_library(terrains_core STATIC
     ${LIBRARY_PATH}/core/fly_camera.cpp
     ${LIBRARY_PATH}/core/application.cpp)
-target_link_libraries(terrains_core PRIVATE terrains_raylib terrains_warnings)
+target_link_libraries(terrains_core
+    PRIVATE terrains_warnings
+    PUBLIC terrains_raylib)
 target_include_directories(terrains_core PUBLIC ${LIBRARY_PATH})
 
 add_library(terrains_terrain STATIC
@@ -42,8 +44,28 @@ add_library(terrains_terrain STATIC
     ${LIBRARY_PATH}/terrain/noise.cpp
     ${LIBRARY_PATH}/terrain/terrain_mesh.cpp
     ${LIBRARY_PATH}/terrain/textured_style.cpp)
-target_link_libraries(terrains_terrain PRIVATE terrains_raylib terrains_warnings)
+target_link_libraries(terrains_terrain
+    PRIVATE terrains_warnings
+    PUBLIC terrains_raylib)
 target_include_directories(terrains_terrain PUBLIC ${LIBRARY_PATH})
 
-add_executable(terrains ${LIBRARY_PATH}/main.cpp)
-target_link_libraries(terrains PRIVATE terrains_warnings terrains_raylib terrains_core terrains_terrain)
+# --- Binary modules: one executable each --------------------------------------
+function(add_terrain_module name)
+  file(GLOB_RECURSE MODULE_SOURCES CONFIGURE_DEPENDS
+      ${CMAKE_SOURCE_DIR}/bin/${name}/*.cpp)
+  add_executable(${name} ${MODULE_SOURCES})
+  # Absolute path to runtime assets, so textures load no matter the working dir.
+  target_compile_definitions(terrains_core PUBLIC
+      PROJECT_ASSET_DIR="${CMAKE_SOURCE_DIR}/assets")
+  target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/bin/${name})
+  target_link_libraries(${name} PRIVATE
+      terrains_core
+      terrains_terrain
+      terrains_warnings)
+endfunction()
+
+add_terrain_module(blender)
+add_terrain_module(chunking)
+add_terrain_module(marching_cubes)
+add_terrain_module(terrain_explorer)
+add_terrain_module(voxel)
