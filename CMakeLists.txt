@@ -9,17 +9,19 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-option(WARNINGS_AS_ERRORS "First-party warnings fail the build (the dev preset)" ON)
-
 # ---------------------------------------------------------------------------
 # Warnings for first-party code. Fetched targets do not use it.
 # ---------------------------------------------------------------------------
 set(COMMON_WARNINGS
     -Wall -Wextra -Wpedantic -Wshadow -Wcast-align -Wunused -Wnull-dereference
     -Werror=return-type -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual
-    -Wno-missing-field-initializers
-    $<$<BOOL:${WARNINGS_AS_ERRORS}>:-Werror>)
+    -Wno-missing-field-initializers -Werror)
 add_library(terrains_warnings INTERFACE)
 
+# ---------------------------------------------------------------------------
+# Third-party raylib library.
+# ---------------------------------------------------------------------------
+include(cmake/raylib.cmake)
+
 add_executable(terrains src/main.cpp)
-target_link_libraries(terrains PRIVATE terrains_warnings)
+target_link_libraries(terrains PRIVATE terrains_warnings terrains_raylib)
