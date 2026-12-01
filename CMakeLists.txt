@@ -35,6 +35,8 @@ target_link_libraries(terrains_core
     PRIVATE terrains_warnings
     PUBLIC terrains_raylib)
 target_include_directories(terrains_core PUBLIC ${LIBRARY_PATH})
+target_compile_definitions(terrains_core PUBLIC
+    PROJECT_ASSET_DIR="${CMAKE_SOURCE_DIR}/assets")
 
 add_library(terrains_terrain STATIC
     ${LIBRARY_PATH}/terrain/generators.cpp
@@ -48,6 +50,8 @@ target_link_libraries(terrains_terrain
     PRIVATE terrains_warnings
     PUBLIC terrains_raylib)
 target_include_directories(terrains_terrain PUBLIC ${LIBRARY_PATH})
+target_compile_definitions(terrains_terrain PUBLIC
+    PROJECT_ASSET_DIR="${CMAKE_SOURCE_DIR}/assets")
 
 # --- Binary modules: one executable each --------------------------------------
 function(add_terrain_module name)
@@ -55,7 +59,7 @@ function(add_terrain_module name)
       ${CMAKE_SOURCE_DIR}/bin/${name}/*.cpp)
   add_executable(${name} ${MODULE_SOURCES})
   # Absolute path to runtime assets, so textures load no matter the working dir.
-  target_compile_definitions(terrains_core PUBLIC
+  target_compile_definitions(${name} PUBLIC
       PROJECT_ASSET_DIR="${CMAKE_SOURCE_DIR}/assets")
   target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/bin/${name})
   target_link_libraries(${name} PRIVATE
