@@ -34,5 +34,16 @@ add_library(terrains_core STATIC
 target_link_libraries(terrains_core PRIVATE terrains_raylib terrains_warnings)
 target_include_directories(terrains_core PUBLIC ${LIBRARY_PATH})
 
+add_library(terrains_terrain STATIC
+    ${LIBRARY_PATH}/terrain/generators.cpp
+    ${LIBRARY_PATH}/terrain/heightmap.cpp
+    ${LIBRARY_PATH}/terrain/lighting.cpp
+    ${LIBRARY_PATH}/terrain/low_poly_style.cpp
+    ${LIBRARY_PATH}/terrain/noise.cpp
+    ${LIBRARY_PATH}/terrain/terrain_mesh.cpp
+    ${LIBRARY_PATH}/terrain/textured_style.cpp)
+target_link_libraries(terrains_terrain PRIVATE terrains_raylib terrains_warnings)
+target_include_directories(terrains_terrain PUBLIC ${LIBRARY_PATH})
+
 add_executable(terrains ${LIBRARY_PATH}/main.cpp)
-target_link_libraries(terrains PRIVATE terrains_warnings terrains_raylib terrains_core)
+target_link_libraries(terrains PRIVATE terrains_warnings terrains_raylib terrains_core terrains_terrain)
